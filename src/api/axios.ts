@@ -57,7 +57,7 @@ apiClient.interceptors.response.use(
 
       if (!refreshToken) {
         useAuthStore.getState().logout();
-        window.location.href = '/auth/login';
+        window.location.href = '/login';
         return Promise.reject(error);
       }
 
@@ -76,7 +76,7 @@ apiClient.interceptors.response.use(
       } catch (refreshError) {
         processQueue(refreshError as Error, null);
         useAuthStore.getState().logout();
-        window.location.href = '/auth/login';
+        window.location.href = '/login';
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;

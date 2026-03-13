@@ -86,7 +86,7 @@ export default function CommunityPage() {
   });
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-6 lg:max-w-3xl">
+    <div className="max-w-2xl mx-auto px-4 py-6 lg:max-w-4xl">
       {/* Header */}
       <div className="flex items-center justify-between mb-5">
         <div>

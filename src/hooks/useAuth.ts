@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
 import * as authService from '@/api/auth.service';
+import * as userService from '@/api/user.service';
 import { useAuthStore } from '@/stores/auth.store';
 import type {
   RegisterRequest,
@@ -18,12 +19,21 @@ export const useLogin = () => {
   const setTokens = useAuthStore(s => s.setTokens);
   const setUser = useAuthStore(s => s.setUser);
   const navigate = useNavigate();
+  const qc = useQueryClient();
 
   return useMutation({
-    mutationFn: (data: LoginRequest) => authService.login(data),
-    onSuccess: (res) => {
+    mutationFn: async (data: LoginRequest) => {
+      const res = await authService.login(data);
       setTokens(res.accessToken, res.refreshToken);
       setUser(res.user);
+      // Gọi API /users/me để lấy full profile
+      await qc.prefetchQuery({
+        queryKey: ['my-profile'],
+        queryFn: () => userService.getMyProfile(),
+      });
+      return res;
+    },
+    onSuccess: () => {
       navigate('/home');
     },
     onError: () => {
@@ -36,12 +46,20 @@ export const useRegister = () => {
   const setTokens = useAuthStore(s => s.setTokens);
   const setUser = useAuthStore(s => s.setUser);
   const navigate = useNavigate();
+  const qc = useQueryClient();
 
   return useMutation({
-    mutationFn: (data: RegisterRequest) => authService.register(data),
-    onSuccess: (res) => {
+    mutationFn: async (data: RegisterRequest) => {
+      const res = await authService.register(data);
       setTokens(res.accessToken, res.refreshToken);
       setUser(res.user);
+      await qc.prefetchQuery({
+        queryKey: ['my-profile'],
+        queryFn: () => userService.getMyProfile(),
+      });
+      return res;
+    },
+    onSuccess: () => {
       navigate('/home');
     },
     onError: () => {
@@ -54,12 +72,20 @@ export const useGoogleLogin = () => {
   const setTokens = useAuthStore(s => s.setTokens);
   const setUser = useAuthStore(s => s.setUser);
   const navigate = useNavigate();
+  const qc = useQueryClient();
 
   return useMutation({
-    mutationFn: (data: GoogleLoginRequest) => authService.googleLogin(data),
-    onSuccess: (res) => {
+    mutationFn: async (data: GoogleLoginRequest) => {
+      const res = await authService.googleLogin(data);
       setTokens(res.accessToken, res.refreshToken);
       setUser(res.user);
+      await qc.prefetchQuery({
+        queryKey: ['my-profile'],
+        queryFn: () => userService.getMyProfile(),
+      });
+      return res;
+    },
+    onSuccess: () => {
       navigate('/home');
     },
     onError: () => {
@@ -72,12 +98,20 @@ export const useFacebookLogin = () => {
   const setTokens = useAuthStore(s => s.setTokens);
   const setUser = useAuthStore(s => s.setUser);
   const navigate = useNavigate();
+  const qc = useQueryClient();
 
   return useMutation({
-    mutationFn: (data: FacebookLoginRequest) => authService.facebookLogin(data),
-    onSuccess: (res) => {
+    mutationFn: async (data: FacebookLoginRequest) => {
+      const res = await authService.facebookLogin(data);
       setTokens(res.accessToken, res.refreshToken);
       setUser(res.user);
+      await qc.prefetchQuery({
+        queryKey: ['my-profile'],
+        queryFn: () => userService.getMyProfile(),
+      });
+      return res;
+    },
+    onSuccess: () => {
       navigate('/home');
     },
     onError: () => {
@@ -151,4 +185,15 @@ export const useResetPassword = () => {
       toast.error('OTP không hợp lệ hoặc đã hết hạn');
     },
   });
+};
+
+export const useLogout = () => {
+  const navigate = useNavigate();
+  const logout = useAuthStore(s => s.logout);
+
+  return () => {
+    logout();
+    navigate('/login');
+    toast.success('Đăng xuất thành công');
+  };
 };

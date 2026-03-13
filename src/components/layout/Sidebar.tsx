@@ -9,9 +9,11 @@ import {
   LogOut,
   Zap,
 } from "lucide-react";
+import { useAuthStore } from "@/stores/auth.store";
 import { useApp } from "@/context/AppContext";
 import { getInitials } from "@/data/mockData";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { useLogout } from "@/hooks/useAuth";
 
 const navItems = [
   { to: "/", icon: Home, label: "Trang chủ", end: true },
@@ -23,24 +25,20 @@ const navItems = [
 ];
 
 export function Sidebar() {
-  const { currentUser, logout, unreadNotifCount, totalUnreadMessages } = useApp();
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    logout();
-    navigate("/login");
-  };
+  const user = useAuthStore(s => s.user);
+  const { unreadNotifCount, totalUnreadMessages } = useApp();
+  const logout = useLogout();
 
   return (
     <aside className="hidden lg:flex flex-col w-64 min-h-screen bg-background border-r border-border fixed top-0 left-0 z-30">
-      {/* Logo */}
-      <div className="flex items-center gap-3 px-6 py-5 border-b border-border">
-        <div className="w-9 h-9 rounded-xl bg-green-600 flex items-center justify-center shadow-sm">
-          <Zap className="w-5 h-5 text-white" />
+      {/* Logo - Match header height */}
+      <div className="flex items-center gap-3 px-6 py-3 border-b border-border h-14">
+        <div className="w-8 h-8 rounded-lg bg-green-600 flex items-center justify-center shadow-sm flex-shrink-0">
+          <Zap className="w-4 h-4 text-white" />
         </div>
-        <div>
-          <div className="text-green-700 text-sm font-semibold leading-none">PICKLEBALL</div>
-          <div className="text-muted-foreground text-xs">Vietnam</div>
+        <div className="min-w-0">
+          <div className="text-green-700 text-xs font-bold leading-tight">PICKLEBALL</div>
+          <div className="text-muted-foreground text-[10px] leading-tight">Vietnam</div>
         </div>
       </div>
 
@@ -81,27 +79,27 @@ export function Sidebar() {
         <ThemeToggle variant="full" />
 
         {/* User info + logout */}
-        {currentUser && (
+        {user && (
           <div className="flex items-center gap-3 px-3 py-2">
             <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 overflow-hidden">
-              {currentUser.avatarUrl ? (
+              {user.avatarUrl ? (
                 <img
-                  src={currentUser.avatarUrl}
-                  alt={currentUser.name}
+                  src={user.avatarUrl}
+                  alt={user.name}
                   className="w-full h-full object-cover"
                 />
               ) : (
                 <span className="text-green-700 text-xs font-bold">
-                  {getInitials(currentUser.name)}
+                  {getInitials(user.name)}
                 </span>
               )}
             </div>
             <div className="flex-1 min-w-0">
-              <div className="text-sm text-foreground truncate font-medium">{currentUser.name}</div>
-              <div className="text-xs text-muted-foreground truncate">{currentUser.email}</div>
+              <div className="text-sm text-foreground truncate font-medium">{user.name}</div>
+              <div className="text-xs text-muted-foreground truncate">{user.email}</div>
             </div>
             <button
-              onClick={handleLogout}
+              onClick={logout}
               className="text-muted-foreground hover:text-destructive transition-colors"
               title="Đăng xuất"
             >

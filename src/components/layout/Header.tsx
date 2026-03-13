@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { NavLink } from "react-router-dom";
-import { Bell, MessageCircle, Zap, User } from "lucide-react";
+import { Bell, MessageCircle, Zap, User, LogOut, ChevronDown } from "lucide-react";
+import { useAuthStore } from "@/stores/auth.store";
 import { useApp } from "@/context/AppContext";
 import { getInitials } from "@/data/mockData";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { useLogout } from "@/hooks/useAuth";
 
 interface HeaderProps {
   title?: string;
@@ -11,20 +14,16 @@ interface HeaderProps {
 }
 
 export function Header({ title }: HeaderProps) {
-  const { currentUser, unreadNotifCount, totalUnreadMessages } = useApp();
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const user = useAuthStore(s => s.user);
+  const { unreadNotifCount, totalUnreadMessages } = useApp();
+  const logout = useLogout();
 
   return (
-    <header className="lg:hidden sticky top-0 z-20 bg-background border-b border-border">
-      <div className="flex items-center justify-between px-4 py-3">
-        {/* Logo / Title */}
-        <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-green-600 flex items-center justify-center">
-            <Zap className="w-4 h-4 text-white" />
-          </div>
-          <span className="text-green-700 font-semibold text-sm">
-            {title || "Pickleball VN"}
-          </span>
-        </div>
+    <header className="sticky top-0 z-20 bg-background border-b border-border">
+      <div className="flex items-center justify-between px-4 py-3 h-14">
+        {/* Spacer */}
+        <div className="w-8" />
 
         {/* Actions */}
         <div className="flex items-center gap-1">
@@ -51,24 +50,55 @@ export function Header({ title }: HeaderProps) {
               </span>
             )}
           </NavLink>
-          <NavLink
-            to="/profile"
-            className="w-9 h-9 flex items-center justify-center"
-          >
-            <div className="w-7 h-7 rounded-full bg-green-100 flex items-center justify-center overflow-hidden">
-              {currentUser?.avatarUrl ? (
-                <img
-                  src={currentUser.avatarUrl}
-                  alt={currentUser.name}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <span className="text-green-700 text-[10px] font-bold">
-                  {currentUser ? getInitials(currentUser.name) : <User className="w-3 h-3" />}
-                </span>
+
+          {/* User dropdown */}
+          {user && (
+            <div className="relative">
+              <button
+                onClick={() => setDropdownOpen(!dropdownOpen)}
+                className="flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-accent transition-colors"
+              >
+                <div className="w-7 h-7 rounded-full bg-green-100 flex items-center justify-center overflow-hidden">
+                  {user.avatarUrl ? (
+                    <img
+                      src={user.avatarUrl}
+                      alt={user.name}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <span className="text-green-700 text-[10px] font-bold">
+                      {getInitials(user.name)}
+                    </span>
+                  )}
+                </div>
+                <ChevronDown className="w-4 h-4 text-muted-foreground" />
+              </button>
+
+              {/* Dropdown menu */}
+              {dropdownOpen && (
+                <div className="absolute right-0 mt-2 w-48 bg-background border border-border rounded-xl shadow-lg overflow-hidden">
+                  <NavLink
+                    to="/profile"
+                    onClick={() => setDropdownOpen(false)}
+                    className="flex items-center gap-3 px-4 py-3 hover:bg-accent text-sm"
+                  >
+                    <User className="w-4 h-4" />
+                    Hồ sơ của tôi
+                  </NavLink>
+                  <button
+                    onClick={() => {
+                      setDropdownOpen(false);
+                      logout();
+                    }}
+                    className="w-full flex items-center gap-3 px-4 py-3 hover:bg-accent text-sm text-destructive"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    Đăng xuất
+                  </button>
+                </div>
               )}
             </div>
-          </NavLink>
+          )}
         </div>
       </div>
     </header>
