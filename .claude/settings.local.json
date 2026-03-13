@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"D:\\\\WorkPersonal\\\\Projects\\\\AppPick\\\\MobileApp\" && npm install)",
+      "Bash(cd \"D:\\\\WorkPersonal\\\\Projects\\\\AppPick\\\\MobileApp\" && npm start 2>&1 | head -50)",
+      "Bash(cd \"D:\\\\WorkPersonal\\\\Projects\\\\AppPick\\\\MobileApp\" && NODE_OPTIONS=\"--no-warnings\" npm start 2>&1 | head -100)",
+      "Bash(node --version && npm --version)",
+      "Bash(cd \"D:\\\\WorkPersonal\\\\Projects\\\\AppPick\\\\MobileApp\" && npm install expo@latest)",
+      "Bash(cd \"D:\\\\WorkPersonal\\\\Projects\\\\AppPick\\\\MobileApp\" && npx expo start --clear 2>&1 | head -150)",
+      "Bash(cd \"D:\\\\WorkPersonal\\\\Projects\\\\AppPick\\\\MobileApp\" && mv metro.config.js metro.config.cjs 2>&1)",
+      "Bash(cd \"D:\\\\WorkPersonal\\\\Projects\\\\AppPick\\\\MobileApp\" && mv babel.config.js babel.config.cjs && npx expo start 2>&1 | head -150)",
+      "Bash(nvm list:*)",
+      "Bash(cd \"D:\\\\WorkPersonal\\\\Projects\\\\AppPick\\\\MobileApp\" && npm info expo | grep -A 3 \"latest\")",
+      "Bash(winget --version 2>&1 || echo \"winget not available\")",
+      "Bash(winget uninstall:*)",
+      "Bash(powershell -NoProfile -Command \"winget uninstall OpenJS.NodeJS -h --silent\" 2>&1)",
+      "Bash(curl -L -o /tmp/node-v20.18.0-x64.msi https://nodejs.org/dist/v20.18.0/node-v20.18.0-x64.msi 2>&1 | tail -5)",
+      "Bash(cd \"D:\\\\WorkPersonal\\\\Projects\\\\AppPick\\\\MobileApp\" && npm start 2>&1 | head -100)",
+      "Bash(cd \"D:\\\\WorkPersonal\\\\Projects\\\\AppPick\\\\MobileApp\" && rm -f metro.config.cjs babel.config.cjs && npm install -D @expo/metro-config 2>&1 | tail -10)",
+      "Bash(cd \"D:\\\\WorkPersonal\\\\Projects\\\\AppPick\\\\MobileApp\" && npm start 2>&1 | head -150)",
+      "Bash(curl -L -o /tmp/node-v18.21.0-x64.msi https://nodejs.org/dist/v18.21.0/node-v18.21.0-x64.msi 2>&1 | tail -3)",
+      "Bash(cd \"D:\\\\WorkPersonal\\\\Projects\\\\AppPick\\\\MobileApp\" && npm start 2>&1 | head -200)"
+    ]
+  }
+}
